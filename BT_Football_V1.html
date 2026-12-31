@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BT FOOTBALL™</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07112c;color:white;font-family:Arial,sans-serif}
+button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 65%,#6726a8 0%,transparent 45%),linear-gradient(135deg,#061a50,#07102c 65%,#142b65)}
+#intro h1{font-size:clamp(38px,8vw,85px);letter-spacing:3px;text-shadow:0 0 15px #6b8dff,0 0 40px #803cff;margin:0 0 12px}
+#intro p{letter-spacing:5px;color:#a9c3ff}
+#intro button{margin-top:40px;padding:17px 65px;border:2px solid #a5c8ff;border-radius:12px;background:linear-gradient(100deg,#2458c7,#8439c6);color:white;font-size:23px;font-weight:bold;box-shadow:0 0 25px #674cff}
+header{padding:17px;display:flex;justify-content:space-between;align-items:center;background:#101f42;border-bottom:1px solid #354b83}
+.logo{font-weight:bold;color:#e7c45c;font-size:22px}
+.coins{background:#293d66;padding:9px 15px;border-radius:20px}
+main{max-width:950px;margin:auto;padding:15px 15px 90px}
+.page{display:none}.page.active{display:block}
+.banner{text-align:center;padding:35px 15px;border-radius:17px;background:linear-gradient(120deg,#183f92,#582c91,#172c65)}
+.banner h1{font-size:35px}
+.panel{background:#12213e;padding:20px;margin-top:15px;border-radius:15px;border:1px solid #293e69}
+.menu-btn{width:100%;padding:17px;margin:7px 0;border:1px solid #4869a5;border-radius:10px;background:linear-gradient(90deg,#1b438b,#442b80);color:white;font-size:17px;font-weight:bold}
+.coming{text-align:center;padding:30px;background:linear-gradient(130deg,#183c80,#41266c);border-radius:13px;color:#f5d46b;font-size:25px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#101d39;padding:12px 2px;border-top:1px solid #40517b}
+.nav button{background:none;border:0;color:white;font-size:13px}
+.nav button.active{color:#f5ce55}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{padding:22px 10px;text-align:center;border:2px solid #d5ae52;border-radius:12px;background:linear-gradient(140deg,#a45a20,#272044)}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <h1>BT FOOTBALL™</h1>
+ <p>THE NEXT GENERATION FOOTBALL</p>
+ <button onclick="start()">BAŞLA ⚽</button>
+</div>
+<header>
+ <div class="logo">BT FOOTBALL™</div>
+ <div class="coins">🪙 <span id="coins">2500</span></div>
+</header>
+<main>
+ <section id="home" class="page active">
+  <div class="banner"><h1>BT FOOTBALL™</h1><p>Futbol dünyasına hoş geldin!</p></div>
+  <div class="panel">
+   <h2>🏆 ANA MENÜ</h2>
+   <button class="menu-btn" onclick="show('packs')">🎁 PAKETLER</button>
+   <button class="menu-btn" onclick="show('collection')">🃏 KART KOLEKSİYONU</button>
+   <button class="menu-btn" onclick="show('team')">⚽ İLK 11</button>
+   <button class="menu-btn" onclick="show('settings')">⚙️ AYARLAR</button>
+  </div>
+  <div class="panel"><h2>🎁 YENİ PAKETLER</h2><div class="coming">YAKINDA GELİR!</div></div>
+ </section>
+ <section id="packs" class="page"><div class="panel"><h2>🎁 PAKET MERKEZİ</h2><div class="coming">PAKETLER YAKINDA GELİR!</div><p>Yeni efsane kartlar hazırlanıyor.</p></div></section>
+ <section id="collection" class="page"><div class="panel"><h2>🃏 KART KOLEKSİYONUM</h2><div id="cards" class="cards"><p>Henüz kartın bulunmuyor.</p></div></div></section>
+ <section id="team" class="page"><div class="panel"><h2>⚽ İLK 11</h2><div class="coming">KADRO YAKINDA OLUŞTURULACAK</div></div></section>
+ <section id="settings" class="page"><div class="panel"><h2>⚙️ AYARLAR</h2><p>BT Football™ V1.0</p><p>Oyun sürümü: 1.0</p><p>Geliştirici: Barış</p></div></section>
+</main>
+<nav class="nav">
+ <button class="active" onclick="show('home',this)">🏠<br>Ana Sayfa</button>
+ <button onclick="show('packs',this)">🎁<br>Paketler</button>
+ <button onclick="show('collection',this)">🃏<br>Kartlar</button>
+ <button onclick="show('team',this)">⚽<br>Takım</button>
+</nav>
+<script>
+function start(){document.getElementById('intro').style.display='none'}
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+</script>
+</body>
+</html>
